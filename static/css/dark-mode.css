@@ -1,0 +1,107 @@
+/* Dark Mode Styles */
+
+body.dark-mode {
+    background-color: #111827;
+    color: #e5e7eb;
+}
+
+body.dark-mode .card {
+    background-color: #1f2937;
+    color: #e5e7eb;
+    border-color: #374151;
+}
+
+body.dark-mode .card-header {
+    background-color: #374151 !important;
+    color: #e5e7eb !important;
+    border-bottom-color: #4b5563;
+}
+
+body.dark-mode .table {
+    color: #e5e7eb;
+}
+
+body.dark-mode .table-light {
+    background-color: #374151;
+    color: #e5e7eb;
+}
+
+body.dark-mode .table-hover tbody tr:hover {
+    background-color: #374151;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: #374151;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+    background-color: #374151;
+    border-color: #667eea;
+    color: #e5e7eb;
+}
+
+body.dark-mode .input-group-text {
+    background-color: #374151;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+body.dark-mode .text-muted {
+    color: #9ca3af !important;
+}
+
+body.dark-mode .upload-area {
+    background-color: #1f2937;
+    border-color: #4b5563;
+}
+
+body.dark-mode .upload-area:hover,
+body.dark-mode .upload-area.drag-over {
+    background-color: #374151;
+    border-color: #667eea;
+}
+
+body.dark-mode .roadmap-week {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+}
+
+body.dark-mode .question-item {
+    background-color: #1f2937;
+}
+
+body.dark-mode .dropdown-menu {
+    background-color: #1f2937;
+    border-color: #374151;
+}
+
+body.dark-mode .dropdown-item {
+    color: #e5e7eb;
+}
+
+body.dark-mode .dropdown-item:hover {
+    background-color: #374151;
+}
+
+body.dark-mode .alert-info {
+    background-color: #1e3a5f;
+    color: #93c5fd;
+    border-color: #1e40af;
+}
+
+body.dark-mode .alert-warning {
+    background-color: #78350f;
+    color: #fcd34d;
+    border-color: #92400e;
+}
+
+body.dark-mode .lead {
+    color: #9ca3af;
+}
+
+body.dark-mode .bg-white {
+    background-color: #1f2937 !important;
+}

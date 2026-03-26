@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Resume{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold">
+                    <i class="fas fa-cloud-upload-alt me-3"></i>Upload Your Resume
+                </h1>
+                <p class="lead text-muted">Get instant AI-powered analysis and personalized feedback</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Upload Section -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-5">
+                            <h4 class="fw-bold mb-4">
+                                <i class="fas fa-file-pdf me-2 text-danger"></i>Upload PDF Resume
+                            </h4>
+
+                            <form method="POST" action="{{ url_for('upload_resume') }}" enctype="multipart/form-data"
+                                id="uploadForm">
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Select PDF Resume:</label>
+                                    <input type="file" class="form-control form-control-lg" name="resume" accept=".pdf"
+                                        required>
+                                    <div class="form-text">Only PDF files (Max 16MB)</div>
+                                </div>
+
+                                <button type="submit" class="btn btn-success w-100 py-3 mt-4">
+                                    <i class="fas fa-brain me-2"></i>Analyze Resume with AI
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What You Get Section -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-5">
+                            <h4 class="fw-bold mb-4">
+                                <i class="fas fa-gift me-2 text-success"></i>What You'll Get
+                            </h4>
+
+                            <div class="feature-list">
+                                <div class="feature-item">
+                                    <div class="feature-icon bg-primary">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">ATS Score (0-100)</h6>
+                                        <p class="text-muted small mb-0">Instant compatibility score with color-coded
+                                            progress bar</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon bg-success">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Skills Extraction</h6>
+                                        <p class="text-muted small mb-0">AI identifies all technical and soft skills</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon bg-info">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Improvement Suggestions</h6>
+                                        <p class="text-muted small mb-0">Actionable tips to enhance your resume</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon bg-warning">
+                                        <i class="fas fa-road"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">1-Month Roadmap</h6>
+                                        <p class="text-muted small mb-0">If score < 80: Week-by-week improvement
+                                                plan</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon bg-danger">
+                                        <i class="fas fa-question-circle"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Interview Questions</h6>
+                                        <p class="text-muted small mb-0">If score ≥ 80: Personalized interview prep</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-warning mt-4">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Tip:</strong> Ensure your resume is well-formatted and includes relevant
+                                keywords for better ATS scoring.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

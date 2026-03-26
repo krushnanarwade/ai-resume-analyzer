@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}TPO Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .chart-container {
+        position: relative;
+        height: 300px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-chart-line me-3"></i>TPO Dashboard
+            </h1>
+            <p class="lead text-muted">Training & Placement Officer Analytics</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Total Students</p>
+                            <h2 class="fw-bold mb-0">{{ total_students }}</h2>
+                        </div>
+                        <div class="stat-icon bg-primary">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Total Resumes</p>
+                            <h2 class="fw-bold mb-0">{{ total_resumes }}</h2>
+                        </div>
+                        <div class="stat-icon bg-success">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Average Score</p>
+                            <h2 class="fw-bold mb-0">{{ avg_score }}%</h2>
+                        </div>
+                        <div class="stat-icon bg-info">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chart-pie me-2"></i>Score Distribution
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="scoreChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chart-bar me-2"></i>Performance Overview
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center p-5">
+                    <h4 class="fw-bold mb-4">Quick Actions</h4>
+                    <a href="{{ url_for('view_students') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-users me-2"></i>View All Students
+                    </a>
+                    <a href="{{ url_for('view_students', min_score=80) }}" class="btn btn-success btn-lg me-3">
+                        <i class="fas fa-star me-2"></i>Top Performers
+                    </a>
+                    <a href="{{ url_for('view_students', min_score=0) }}" class="btn btn-warning btn-lg">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Needs Attention
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Score Distribution Chart
+    const scoreData = {
+        labels: [{% for item in score_dist %}'{{ item.category }}'{% if not loop.last %}, {% endif %} {% endfor %}],
+    datasets: [{
+        data: [{% for item in score_dist %}{{ item.count }}{% if not loop.last %}, {% endif %} {% endfor %}],
+    backgroundColor: ['#28a745', '#17a2b8', '#ffc107', '#dc3545']
+    }]
+};
+
+    const scoreChart = new Chart(document.getElementById('scoreChart'), {
+        type: 'doughnut',
+        data: scoreData,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Performance Chart
+    const performanceChart = new Chart(document.getElementById('performanceChart'), {
+        type: 'bar',
+        data: {
+            labels: [{% for item in score_dist %}'{{ item.category }}'{% if not loop.last %}, {% endif %}{% endfor %}],
+    datasets: [{
+        label: 'Number of Students',
+        data: [{% for item in score_dist %}{{ item.count }}{% if not loop.last %}, {% endif %} {% endfor %}],
+    backgroundColor: ['#28a745', '#17a2b8', '#ffc107', '#dc3545']
+        }]
+    },
+    options: {
+        responsive: true,
+            maintainAspectRatio: false,
+                scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

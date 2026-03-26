@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-tachometer-alt me-3"></i>Student Dashboard
+            </h1>
+            <p class="lead text-muted">Welcome back, {{ session.name }}!</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Total Uploads</p>
+                            <h2 class="fw-bold mb-0">{{ total_uploads }}</h2>
+                        </div>
+                        <div class="stat-icon bg-primary">
+                            <i class="fas fa-file-upload"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Average Score</p>
+                            <h2 class="fw-bold mb-0">{{ avg_score }}%</h2>
+                        </div>
+                        <div class="stat-icon bg-success">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Status</p>
+                            <h5 class="fw-bold mb-0">
+                                {% if avg_score >= 80 %}
+                                <span class="badge bg-success">Excellent</span>
+                                {% elif avg_score >= 60 %}
+                                <span class="badge bg-info">Good</span>
+                                {% else %}
+                                <span class="badge bg-warning">Needs Improvement</span>
+                                {% endif %}
+                            </h5>
+                        </div>
+                        <div class="stat-icon bg-info">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="card action-card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-5">
+                    <i class="fas fa-upload fa-4x text-primary mb-3"></i>
+                    <h4 class="fw-bold mb-3">Upload New Resume</h4>
+                    <p class="text-muted mb-4">Get instant AI-powered analysis and ATS score</p>
+                    <a href="{{ url_for('upload_resume') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-upload me-2"></i> Upload Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card action-card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-5">
+                    <i class="fas fa-history fa-4x text-success mb-3"></i>
+                    <h4 class="fw-bold mb-3">View History</h4>
+                    <p class="text-muted mb-4">Check your previous resume analyses and progress</p>
+                    <a href="{{ url_for('view_history') }}" class="btn btn-success btn-lg">
+                        <i class="fas fa-history me-2"></i> View History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Analysis -->
+    {% if recent_analysis %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-clock me-2"></i>Recent Analysis
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <p class="text-muted mb-1">ATS Score</p>
+                            <h2
+                                class="fw-bold mb-0 {% if recent_analysis.ats_score >= 80 %}text-success{% else %}text-danger{% endif %}">
+                                {{ recent_analysis.ats_score }}%
+                            </h2>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted mb-2">Score Progress</p>
+                            <div class="progress" style="height: 30px;">
+                                <div class="progress-bar {% if recent_analysis.ats_score >= 80 %}bg-success{% else %}bg-danger{% endif %}"
+                                    role="progressbar" style="width: {{ recent_analysis.ats_score }}%">
+                                    {{ recent_analysis.ats_score }}%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <a href="{{ url_for('view_analysis', analysis_id=recent_analysis.id) }}"
+                                class="btn btn-outline-primary">
+                                <i class="fas fa-eye me-2"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

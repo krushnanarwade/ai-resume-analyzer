@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}All Students{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-users me-3"></i>All Students
+            </h1>
+            <p class="lead text-muted">Filter and manage student resumes</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <form method="GET" action="{{ url_for('view_students') }}" class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Search by Skill</label>
+                            <input type="text" class="form-control" name="skill" placeholder="e.g., Python, Java"
+                                value="{{ skill_filter }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Branch</label>
+                            <select class="form-select" name="branch">
+                                <option value="">All Branches</option>
+                                {% for branch in branches %}
+                                <option value="{{ branch.branch }}" {% if branch_filter==branch.branch %}selected{%
+                                    endif %}>
+                                    {{ branch.branch }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Minimum Score</label>
+                            <select class="form-select" name="min_score">
+                                <option value="0" {% if min_score==0 %}selected{% endif %}>All Scores</option>
+                                <option value="80" {% if min_score==80 %}selected{% endif %}>80+ (Excellent)</option>
+                                <option value="60" {% if min_score==60 %}selected{% endif %}>60+ (Good)</option>
+                                <option value="40" {% if min_score==40 %}selected{% endif %}>40+ (Average)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-filter me-2"></i>Apply Filters
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Students Table -->
+    {% if students %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-list me-2"></i>Student List ({{ students|length }} results)
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Branch</th>
+                                    <th>ATS Score</th>
+                                    <th>Skills</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-circle me-2">
+                                                {{ student.name[0].upper() }}
+                                            </div>
+                                            <strong>{{ student.name }}</strong>
+                                        </div>
+                                    </td>
+                                    <td>{{ student.email }}</td>
+                                    <td>
+                                        {% if student.branch %}
+                                        <span class="badge bg-secondary">{{ student.branch }}</span>
+                                        {% else %}
+                                        <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if student.ats_score %}
+                                        <div class="progress" style="width: 100px; height: 25px;">
+                                            <div class="progress-bar {% if student.ats_score >= 80 %}bg-success{% elif student.ats_score >= 60 %}bg-info{% elif student.ats_score >= 40 %}bg-warning{% else %}bg-danger{% endif %}"
+                                                role="progressbar" style="width: {{ student.ats_score }}%">
+                                                {{ student.ats_score }}%
+                                            </div>
+                                        </div>
+                                        {% else %}
+                                        <span class="text-muted">No data</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if student.skills_list %}
+                                        {% for skill in student.skills_list[:3] %}
+                                        <span class="badge bg-primary me-1">{{ skill }}</span>
+                                        {% endfor %}
+                                        {% if student.skills_list|length > 3 %}
+                                        <span class="badge bg-secondary">+{{ student.skills_list|length - 3 }}</span>
+                                        {% endif %}
+                                        {% else %}
+                                        <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if student.analyzed_at %}
+                                        {{ student.analyzed_at }}
+                                        {% else %}
+                                        <span class="text-muted">Never</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                    <h4 class="fw-bold mb-3">No Students Found</h4>
+                    <p class="text-muted mb-4">Try adjusting your filters</p>
+                    <a href="{{ url_for('view_students') }}" class="btn btn-primary">
+                        <i class="fas fa-redo me-2"></i>Clear Filters
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
